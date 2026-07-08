@@ -1,0 +1,11 @@
+:root {
+  --simply-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --simply-font-size-sm: 0.875rem;
+  --simply-font-size-md: 1rem;
+  --simply-font-size-lg: 1.125rem;
+  --simply-font-weight-normal: 400;
+  --simply-font-weight-medium: 500;
+  --simply-font-weight-semibold: 600;
+  --simply-line-height-tight: 1.25;
+  --simply-line-height-normal: 1.5;
+}

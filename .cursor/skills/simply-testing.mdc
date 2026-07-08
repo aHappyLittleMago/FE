@@ -1,0 +1,14 @@
+---
+description: Testing conventions for Simply UI components
+globs: "**/*.test.ts"
+alwaysApply: false
+---
+
+# Testing Rules
+
+- Use Vitest + `@open-wc/testing` (`fixture`, `expect`, `oneEvent`)
+- File: `<component>.test.ts` alongside the component
+- Test: renders default, reflects attributes, handles disabled state, dispatches events
+- Query shadow DOM for internal elements; use `part` attributes when testing styling hooks
+- Keep tests focused on behavior, not implementation details
+- Run `pnpm --filter @simply/ui test` to verify

@@ -1,0 +1,74 @@
+---
+description: Vitest testing standards for Simply UI components
+globs: packages/simply/src/**/*.test.ts
+alwaysApply: false
+---
+
+# Simply UI Testing Standards / 测试规范
+
+## Requirement / 要求
+
+**Every component MUST have a `<name>.test.ts` file.** No component is complete without tests.
+
+**每个组件必须有 `<name>.test.ts` 文件。** 没有测试的组件视为未完成。
+
+## Stack / 技术栈
+
+- **Vitest** — test runner (`vitest run`)
+- **@open-wc/testing** — `fixture`, `expect`, `oneEvent`, `elementUpdated`
+- **happy-dom** — DOM environment (configured in `vitest.config.ts`)
+
+## What to Test / 测试内容
+
+| Area | What to verify |
+|------|----------------|
+| **Render** | Default slot projects content; shadow DOM structure exists |
+| **Attributes** | Reflected props (`variant`, `size`, `disabled`) match attributes |
+| **Events** | Custom events fire (e.g. `simply-click`); use `oneEvent` |
+| **Disabled** | Disabled state blocks interaction and event dispatch |
+| **Slots** | Default and named slots render assigned content |
+| **A11y basics** | Correct native element/role; `disabled`/`aria-*` where applicable |
+
+## Agent Workflow / Agent 工作流
+
+1. Create `<name>.test.ts` alongside the component — **before marking the component complete**
+2. Cover all rows in the table above that apply to the component
+3. Run `pnpm test` (or `pnpm --filter @simply/ui test`) — all tests must pass
+4. Run `pnpm build` to verify the full pipeline
+
+Tests are a **gate**, not an afterthought. Do not skip or defer them.
+
+## Commands / 命令
+
+```bash
+pnpm test                              # root — runs turbo test across workspace
+pnpm --filter @simply/ui test          # package-scoped
+pnpm --filter @simply/ui test:watch     # watch mode during development
+```
+
+## Turbo Pipeline / Turbo 集成
+
+From root `package.json`: `"test": "turbo test"`.
+
+In `turbo.json`, the `test` task has `"dependsOn": ["^build"]` — upstream packages build first, then tests run. Each package defines its own `test` script; `@simply/ui` runs `vitest run` matching `src/**/*.test.ts`.
+
+**CI:** Run `pnpm test` (and `pnpm build`) in CI before merge. Tests are separate from build but both are required quality gates.
+
+## File Pattern / 文件模式
+
+```
+src/components/<name>/
+├── <name>.ts
+├── <name>.test.ts    ← required
+└── ...
+```
+
+Import the component in tests to register the custom element:
+
+```typescript
+import { fixture, expect, oneEvent } from '@open-wc/testing';
+import './<name>.js';
+import type { Simply<Name> } from './<name>.js';
+```
+
+See `button/button.test.ts` for a reference implementation.

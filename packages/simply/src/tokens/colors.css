@@ -1,0 +1,23 @@
+:root {
+  /* Brand */
+  --simply-color-primary: #2563eb;
+  --simply-color-primary-hover: #1d4ed8;
+  --simply-color-primary-active: #1e40af;
+  --simply-color-secondary: #64748b;
+  --simply-color-secondary-hover: #475569;
+  --simply-color-secondary-active: #334155;
+
+  /* Surface */
+  --simply-color-surface: #ffffff;
+  --simply-color-surface-muted: #f8fafc;
+  --simply-color-border: #e2e8f0;
+
+  /* Text */
+  --simply-color-text: #0f172a;
+  --simply-color-text-muted: #64748b;
+  --simply-color-text-inverse: #ffffff;
+
+  /* Feedback */
+  --simply-color-disabled: #94a3b8;
+  --simply-color-disabled-bg: #f1f5f9;
+}

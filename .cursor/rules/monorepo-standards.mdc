@@ -1,0 +1,16 @@
+---
+description: FE monorepo standards and conventions
+alwaysApply: true
+---
+
+# Monorepo Standards
+
+- Use **pnpm** workspaces; run commands from repo root unless scoped
+- Package scope: `@simply/*`; components live in `packages/simply/`
+- Custom elements use `simply-*` prefix (e.g. `simply-button`)
+- **Framework agnostic**: no React, Vue, or Angular dependencies
+- Match existing file naming: `component.ts`, `component.styles.ts`, `component.stories.ts`, `component.test.ts`
+- **Every component MUST have `.test.ts`** — Vitest + `@open-wc/testing`; see `.cursor/rules/simply-testing.mdc`
+- **Component README.md must be bilingual** (中文 + English); see `.cursor/rules/simply-bilingual-docs.mdc`
+- Export new components from `packages/simply/src/index.ts`
+- Run `pnpm test` and `pnpm build` after changes; tests are a completion gate, not optional

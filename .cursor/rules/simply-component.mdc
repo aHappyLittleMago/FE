@@ -1,0 +1,17 @@
+---
+description: Simply UI Lit component conventions
+globs: packages/simply/src/components/**
+alwaysApply: false
+---
+
+# Simply Component Rules
+
+- Tag name: `simply-<name>`; class: `Simply<Name>` (PascalCase)
+- Use Lit decorators: `@customElement`, `@property`
+- Styles in separate `*.styles.ts` using `css` tagged template; theme via CSS variables from `src/tokens/`
+- Use default slot for content; named slots only when needed
+- Dispatch `CustomEvent` for interactions (e.g. `simply-click` with `bubbles` + `composed`)
+- Reflect visual props (`variant`, `size`, `disabled`) to attributes
+- Add `HTMLElementTagNameMap` declaration in component file
+- Include bilingual `README.md` (中文 + English) with props, events, slots, and usage examples
+- Include `<name>.test.ts` — required; see `.cursor/rules/simply-testing.mdc`

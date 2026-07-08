@@ -1,0 +1,11 @@
+node_modules/
+dist/
+storybook-static/
+.turbo/
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+*.tsbuildinfo
+.env
+.env.*

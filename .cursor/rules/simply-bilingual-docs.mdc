@@ -1,0 +1,85 @@
+---
+description: Bilingual (Chinese + English) documentation conventions for Simply UI
+globs: packages/simply/**/*
+alwaysApply: false
+---
+
+# Bilingual Documentation / 双语文档规范
+
+Simply UI documentation is **bilingual (中文 + English)** for reader convenience.
+
+## Scope / 适用范围
+
+| Artifact | Language convention |
+|----------|---------------------|
+| **AGENTS.md, Cursor rules** | Bilingual — CN primary with EN, or side-by-side sections |
+| **Component README.md** | **Both languages required** — see template below |
+| **Storybook titles** | English identifiers (`Components/Button`, story export names) |
+| **Storybook docs** | Use `i18n({ en, zh })` — resolved by locale toolbar toggle |
+| **Code comments** | English preferred |
+| **User-facing strings in components** | English default; plan for i18n later |
+
+## Component README Template / 组件 README 模板
+
+Each `src/components/<name>/README.md` MUST include both languages:
+
+```markdown
+# simply-<name>
+
+Brief EN description.
+
+简要中文描述。
+
+---
+
+## Usage / 用法
+
+(en examples)
+
+(中文说明，可重复或补充示例)
+
+## Properties / 属性
+
+(bilingual table or EN table + 中文列)
+
+## Events / 事件
+
+## Slots / 插槽
+```
+
+Use `---` or `## English` / `## 中文` sections when side-by-side is clearer.
+
+## Storybook / Storybook
+
+- `title`, export names, `component` tag: **English** (code identifiers)
+- Docs descriptions: wrap in `i18n({ en: '...', zh: '...' })` from `.storybook/i18n.ts`
+- Locale toggle: **Language / 语言** toolbar in Storybook (`en` | `zh`)
+- `tags: ['autodocs']` — autodocs reads resolved locale strings from the preview decorator
+
+### Pattern for CN/EN story descriptions
+
+```typescript
+import { i18n } from '../../../.storybook/i18n.js';
+
+// Component-level (meta)
+parameters: {
+  docs: { description: { component: i18n({ en: '...', zh: '...' }) } },
+},
+
+// Story-level
+parameters: {
+  docs: { description: { story: i18n({ en: '...', zh: '...' }) } },
+},
+
+// Control descriptions
+argTypes: {
+  disabled: { description: i18n({ en: '...', zh: '...' }) },
+},
+```
+
+See `.cursor/rules/simply-storybook.mdc` for full Storybook conventions.
+
+## Code / 代码
+
+- Inline comments and JSDoc: **English**
+- Component default slot text / labels in examples: English; product i18n is a future concern

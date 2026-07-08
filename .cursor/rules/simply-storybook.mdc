@@ -1,0 +1,67 @@
+---
+description: Storybook conventions for Simply UI
+globs: "**/*.stories.ts"
+alwaysApply: false
+---
+
+# Storybook Rules
+
+- File: `<component>.stories.ts` alongside the component
+- Meta title: `Components/<ComponentName>` — **English** (code identifier)
+- Story export names: English
+- Use `component: '<simply-tag>'` in meta
+- Cover all variants, sizes, and key states (disabled, loading, etc.)
+- Use `render` with Lit `html` template; pass props as attributes or properties
+- Add `argTypes` for interactive controls
+- Include at least one story showing real-world composition
+
+## Bilingual docs / 双语文档
+
+Storybook includes a **Language / 语言** toolbar global (`en` | `zh`) in `packages/simply/.storybook/preview.ts`. Titles and export names stay English; descriptions switch with locale.
+
+### Adding bilingual content
+
+```typescript
+import { i18n } from '../../../.storybook/i18n.js';
+
+const meta: Meta = {
+  title: 'Components/Button', // English only
+  parameters: {
+    docs: {
+      description: {
+        component: i18n({
+          en: 'English component description.',
+          zh: '中文组件描述。',
+        }),
+      },
+    },
+  },
+  argTypes: {
+    variant: {
+      description: i18n({ en: 'Visual style.', zh: '视觉样式。' }),
+    },
+  },
+};
+
+export const Primary: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: i18n({
+          en: 'Story-specific English description.',
+          zh: 'Story 级中文描述。',
+        }),
+      },
+    },
+  },
+};
+```
+
+### How locale toggle works
+
+1. `preview.ts` defines `globalTypes.locale` with toolbar items `en` and `zh`.
+2. A preview decorator calls `applyLocaleToContext()` from `.storybook/i18n.ts`.
+3. `i18n({ en, zh })` objects in parameters/argTypes are resolved to the active locale string on each render.
+4. Switching the toolbar re-renders docs with the selected language.
+
+**Reference:** `button/button.stories.ts`, `.storybook/i18n.ts`.
